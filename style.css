@@ -1,0 +1,336 @@
+
+/* =========================================
+   EL PROFE ENMASCARADO
+   AI FOUNDRY | GAME DEVELOPMENT LAB
+   ========================================= */
+
+
+/* Chicos, definimos los colores principales
+   para mantener una identidad visual uniforme.
+
+   Estas variables nos permiten reutilizar
+   los colores en diferentes partes del diseño. */
+
+:root {
+    --naranja: #f28c28;
+    --negro: #181818;
+    --rojo: #d62828;
+    --dorado: #ffd23f;
+    --crema: #f5e6c8;
+}
+
+
+/* CONFIGURACIÓN GENERAL */
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--negro);
+    color: var(--crema);
+    font-family: Arial, sans-serif;
+    text-align: center;
+}
+
+
+/* ENCABEZADO DEL VIDEOJUEGO */
+
+/* Utilizamos un degradado repetitivo para
+   conseguir una textura de fondo. */
+
+header {
+    padding: 20px;
+
+    background: repeating-linear-gradient(
+        -45deg,
+        #191919 0px,
+        #191919 12px,
+        #252525 12px,
+        #252525 24px
+    );
+
+    border-bottom: 5px solid var(--naranja);
+}
+
+header h1 {
+    color: var(--dorado);
+    font-family: Impact, sans-serif;
+    font-size: clamp(30px, 6vw, 65px);
+    margin: 10px 0;
+    text-shadow: 4px 4px var(--rojo);
+    letter-spacing: 2px;
+}
+
+header h2 {
+    color: var(--naranja);
+    margin: 5px;
+}
+
+main {
+    max-width: 1000px;
+    margin: auto;
+    padding: 15px;
+}
+
+
+/* MARCADOR DEL VIDEOJUEGO */
+
+/* Chicos, Flexbox nos permite organizar
+   nuestros indicadores horizontalmente. */
+
+.marcador {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    gap: 10px;
+    background: #292929;
+    padding: 15px;
+    border: 3px solid var(--naranja);
+}
+
+.marcador div {
+    font-weight: bold;
+    font-size: 13px;
+}
+
+.marcador span {
+    display: block;
+    color: var(--dorado);
+    font-size: 22px;
+    margin-top: 5px;
+}
+
+
+/* ESCENARIO DEL VIDEOJUEGO */
+
+/* Position relative nos permite colocar
+   la pantalla inicial sobre el Canvas. */
+
+.contenedor-juego {
+    position: relative;
+    border: 4px solid var(--naranja);
+    background: #111;
+    overflow: hidden;
+}
+
+
+/* Aquí incorporamos la arena de lucha libre
+   que generamos previamente con IA. */
+
+canvas {
+    display: block;
+    width: 100%;
+    height: auto;
+    background: url("img/arena.png") center / 100% 100%;
+}
+
+
+/* PANTALLA DE INICIO Y FINAL */
+
+/* Position absolute permite colocar
+   esta pantalla encima del escenario. */
+
+.pantalla {
+    position: absolute;
+    inset: 0;
+    background: rgba(0, 0, 0, 0.82);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 15px;
+    overflow: auto;
+}
+
+.pantalla img {
+    height: 40%;
+    max-width: 80%;
+    object-fit: contain;
+}
+
+.pantalla h2 {
+    color: var(--dorado);
+    font-family: Impact, sans-serif;
+    font-size: clamp(18px, 4vw, 42px);
+    margin: 5px;
+}
+
+.pantalla p {
+    max-width: 500px;
+    margin: 8px;
+}
+
+
+/* JavaScript utilizará esta clase para
+   ocultar la pantalla al iniciar la partida. */
+
+.oculto {
+    display: none;
+}
+
+
+/* DISEÑO DE LOS BOTONES */
+
+button {
+    background: var(--naranja);
+    color: var(--negro);
+    font-weight: bold;
+    border: 3px solid #000;
+    border-radius: 8px;
+    padding: 12px 20px;
+    cursor: pointer;
+    box-shadow: 3px 3px #744114;
+    touch-action: none;
+    user-select: none;
+}
+
+
+/* Hover cambia el color de los botones
+   cuando colocamos el cursor encima. */
+
+button:hover {
+    background: var(--dorado);
+}
+
+
+/* Active genera una pequeña animación
+   cuando presionamos un botón. */
+
+button:active {
+    transform: scale(0.95);
+}
+
+#iniciar {
+    font-size: 20px;
+}
+
+
+/* CONTROLES DEL VIDEOJUEGO */
+
+.controles {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 15px 0;
+}
+
+
+/* Botones de movimiento */
+
+.direcciones button {
+    width: 48px;
+    height: 48px;
+    padding: 5px;
+    font-size: 20px;
+    margin: 2px;
+}
+
+
+/* Botones de ataque */
+
+.acciones {
+    display: flex;
+    gap: 8px;
+}
+
+.acciones button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 8px;
+}
+
+.acciones img {
+    width: 42px;
+    height: 42px;
+    object-fit: contain;
+}
+
+
+/* Plumonazo Supremo */
+
+#especial {
+    background: var(--dorado);
+}
+
+
+/* INSTRUCCIONES */
+
+.instrucciones {
+    background: #292929;
+    padding: 15px;
+    border-left: 5px solid var(--naranja);
+    margin: 15px 0;
+}
+
+.instrucciones h3 {
+    color: var(--dorado);
+}
+
+.instrucciones p {
+    margin: 6px;
+}
+
+
+/* PIE DE PÁGINA */
+
+footer {
+    color: #aaa;
+    font-size: 13px;
+    padding: 20px;
+}
+
+
+/* DISEÑO RESPONSIVE */
+
+/* Chicos, las Media Queries permiten modificar
+   el diseño cuando la pantalla es más pequeña.
+
+   En este caso, adaptamos nuestro videojuego
+   a dispositivos móviles. */
+
+@media (max-width: 600px) {
+
+    main {
+        padding: 5px;
+    }
+
+    .marcador {
+        padding: 8px;
+    }
+
+    .marcador span {
+        font-size: 15px;
+    }
+
+    .pantalla {
+        padding: 5px;
+    }
+
+    .pantalla img {
+        height: 30%;
+    }
+
+    .pantalla p {
+        font-size: 11px;
+        margin: 3px;
+    }
+
+    #iniciar {
+        font-size: 13px;
+        padding: 8px;
+    }
+
+    .direcciones button {
+        width: 40px;
+        height: 40px;
+    }
+
+    .acciones img {
+        width: 32px;
+        height: 32px;
+    }
+
+}

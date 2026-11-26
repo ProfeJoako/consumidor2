@@ -1,0 +1,174 @@
+
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+
+    <!-- Chicos, esta etiqueta permite adaptar
+    nuestro videojuego a los celulares. -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>El Profe Enmascarado | La última caída</title>
+
+    <!-- Conectamos nuestro archivo de diseño CSS. -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <!-- ENCABEZADO DEL VIDEOJUEGO -->
+
+    <header>
+        <p>AI FOUNDRY | GAME DEVELOPMENT LAB</p>
+        <h1>EL PROFE ENMASCARADO</h1>
+        <h2>LA ÚLTIMA CAÍDA</h2>
+        <p>¡La clase terminó, la lucha apenas comienza!</p>
+    </header>
+
+    <main>
+
+        <!-- MARCADOR DEL VIDEOJUEGO -->
+
+        <!-- Chicos, estos indicadores cambiarán
+        automáticamente mediante JavaScript.
+        Cada ID identifica un elemento diferente. -->
+
+        <section class="marcador">
+
+            <div>
+                VIDAS
+                <span id="vidas">❤️❤️❤️</span>
+            </div>
+
+            <div>
+                TIEMPO
+                <span id="tiempo">60</span>
+            </div>
+
+            <div>
+                PUNTOS
+                <span id="puntos">0</span>
+            </div>
+
+            <div>
+                OLEADA
+                <span id="oleada">1 / 3</span>
+            </div>
+
+            <div>
+                MÁSCARAS
+                <span id="mascaras">0 / 5</span>
+            </div>
+
+        </section>
+
+        <!-- ESCENARIO DEL VIDEOJUEGO -->
+
+        <section class="contenedor-juego">
+
+            <!-- Chicos, Canvas es un lienzo digital
+            donde JavaScript dibujará y moverá
+            nuestros personajes y objetos. -->
+
+            <canvas id="juego" width="960" height="540">
+                Tu navegador no es compatible con Canvas.
+            </canvas>
+
+            <!-- Pantalla de inicio y final de partida -->
+
+            <div id="pantalla" class="pantalla">
+
+                <img src="img/profe.png" alt="El Profe Enmascarado">
+
+                <h2 id="mensaje">¡ENTRA AL CUADRILÁTERO!</h2>
+
+                <p id="descripcion">
+                    Sobrevive 60 segundos, derrota enemigos
+                    y recupera las máscaras legendarias.
+                </p>
+
+                <button id="iniciar">¡A LUCHAR!</button>
+
+            </div>
+
+        </section>
+
+        <!-- CONTROLES DEL VIDEOJUEGO -->
+
+        <!-- Chicos, estos botones permitirán jugar
+        desde un celular sin utilizar un teclado. -->
+
+        <section class="controles">
+
+            <!-- Botones de movimiento -->
+
+            <div class="direcciones">
+
+                <button data-tecla="ArrowUp" aria-label="Arriba">▲</button>
+
+                <div>
+                    <button data-tecla="ArrowLeft" aria-label="Izquierda">◀</button>
+                    <button data-tecla="ArrowDown" aria-label="Abajo">▼</button>
+                    <button data-tecla="ArrowRight" aria-label="Derecha">▶</button>
+                </div>
+
+            </div>
+
+            <!-- Botones de ataque -->
+
+            <div class="acciones">
+
+                <button id="atacar">
+                    <img src="img/golpe.png" alt="">
+                    Golpe
+                </button>
+
+                <button id="especial">
+                    <img src="img/poder.png" alt="">
+                    Poder
+                </button>
+
+            </div>
+
+        </section>
+
+        <!-- INSTRUCCIONES DEL VIDEOJUEGO -->
+
+        <section class="instrucciones">
+
+            <h3>¿Cómo jugar?</h3>
+
+            <p>Flechas o WASD: mover al personaje.</p>
+
+            <p>Barra espaciadora: atacar.</p>
+
+            <p>Tecla E: activar el Plumonazo Supremo.</p>
+
+            <p>Recolecta cinco máscaras para activar tu poder.</p>
+
+            <p>Recoge café para recuperar una vida.</p>
+
+        </section>
+
+        <!-- Botón para activar o desactivar los sonidos -->
+
+        <button id="sonido">🔊 Sonido</button>
+
+    </main>
+
+    <!-- PIE DE PÁGINA -->
+
+    <footer>
+        <p>Desarrollado en AI FOUNDRY | Profe Joako</p>
+        <p>HTML + CSS + JavaScript + Inteligencia Artificial</p>
+    </footer>
+
+    <!-- Chicos, aquí conectamos JavaScript,
+    encargado de toda la lógica del videojuego. -->
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
